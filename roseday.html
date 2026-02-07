@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(180deg, #2b0d12, #140709);
+    color: #ffd7de;
+  }
+
+  /* ---------- PAGE 1 ---------- */
+  #page1 {
+    min-height: 100vh;
+    padding: 70px 24px 140px;
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 12px;
+    font-size: 2.2rem;
+  }
+
+  .hint {
+    opacity: 0.7;
+    margin-bottom: 50px;
+    font-size: 1.05rem;
+  }
+
+  .roses {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+
+  .rose {
+    font-size: 74px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .rose:hover {
+    transform: scale(1.25);
+  }
+
+  .rose.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .paragraphs {
+    max-width: 850px;
+    margin: auto;
+    text-align: left;
+    font-size: 1.45rem;
+    line-height: 1.9;
+  }
+
+  .para {
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeIn 1.1s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .next-btn {
+    margin-top: 50px;
+    padding: 16px 36px;
+    font-size: 1.15rem;
+    background: #ff5c7a;
+    border: none;
+    border-radius: 35px;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease, transform 0.3s ease;
+  }
+
+  .next-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .next-btn:hover {
+    transform: scale(1.05);
+  }
+
+  /* ---------- PAGE 2 ---------- */
+  #page2 {
+    display: none;
+    height: 100vh;
+    background: radial-gradient(circle, #ffb6c1, #7a0019);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .page2-text {
+    position: absolute;
+    top: 32px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.6rem;
+    color: #fff;
+    z-index: 2;
+    opacity: 0.9;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h1>Happy Rose Day 🌹</h1>
+  <div class="hint">touch each rose</div>
+
+  <div class="roses">
+    <div class="rose" onclick="openRose(this,0)">🌹</div>
+    <div class="rose" onclick="openRose(this,1)">🌹</div>
+    <div class="rose" onclick="openRose(this,2)">🌹</div>
+    <div class="rose" onclick="openRose(this,3)">🌹</div>
+    <div class="rose" onclick="openRose(this,4)">🌹</div>
+  </div>
+
+  <div class="paragraphs" id="paragraphs"></div>
+
+  <button class="next-btn" id="nextBtn" onclick="goNext()">Next 🌸</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <div class="page2-text">
+    tap anywhere<br>
+    every touch is a bouquet for you
+  </div>
+</div>
+
+<script>
+  const texts = [
+    "This rose is for the way you exist so naturally, without trying to be anything more than yourself.",
+    "This one is for the calm you bring into my life, even when I don’t say it out loud.",
+    "This rose is for the moments I overthink, and you still choose patience over distance.",
+    "This one is for the warmth you carry — the kind that feels safe, not loud.",
+    "And this last rose is simply for you. No conditions. No expectations."
+  ];
+
+  let opened = 0;
+
+  function openRose(el, index) {
+    el.classList.add("used");
+
+    const p = document.createElement("div");
+    p.className = "para";
+    p.innerText = texts[index];
+    document.getElementById("paragraphs").appendChild(p);
+
+    opened++;
+    p.scrollIntoView({ behavior: "smooth", block: "end" });
+
+    if (opened === texts.length) {
+      document.getElementById("nextBtn").classList.add("show");
+    }
+  }
+
+  function goNext() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+  }
+
+  // Improved bouquet animation
+  document.getElementById("page2").addEventListener("click", (e) => {
+    const bouquetContainer = document.createElement("div");
+    bouquetContainer.style.position = "absolute";
+    bouquetContainer.style.left = e.clientX + "px";
+    bouquetContainer.style.top = e.clientY + "px";
+    bouquetContainer.style.pointerEvents = "none";
+    bouquetContainer.style.whiteSpace = "nowrap";
+
+    const count = 3 + Math.floor(Math.random() * 3); // 3-5 roses
+    for (let i = 0; i < count; i++) {
+      const rose = document.createElement("div");
+      rose.innerText = "🌹";
+      rose.style.position = "absolute";
+      rose.style.left = (Math.random() * 40 - 20) + "px"; // scatter
+      rose.style.top = (Math.random() * 40 - 20) + "px";
+      rose.style.fontSize = (40 + Math.random() * 30) + "px"; // random size
+      rose.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+      rose.style.opacity = "0";
+      rose.style.transition = "transform 3s ease, opacity 3s ease, top 3s ease";
+
+      setTimeout(() => {
+        rose.style.opacity = "1";
+        rose.style.top = (parseInt(rose.style.top) - 80) + "px";
+        rose.style.transform += " scale(1.05)";
+      }, 10);
+
+      bouquetContainer.appendChild(rose);
+    }
+
+    document.getElementById("page2").appendChild(bouquetContainer);
+
+    setTimeout(() => bouquetContainer.remove(), 3000);
+  });
+</script>
+
+</body>
+</html>
